@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cipherbox"
+version = "1.1.0"
+description = "Minimal desktop tool for password-based encryption of files, folders and text (AES-256-GCM, scrypt)"
+requires-python = ">=3.10"
+dependencies = ["PyQt6>=6.6", "cryptography>=42.0"]
+license = { text = "GPL-3.0-or-later" }
+
+[project.scripts]
+cipherbox = "cipherbox.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
