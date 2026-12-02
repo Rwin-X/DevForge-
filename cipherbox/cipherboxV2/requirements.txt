@@ -1,3 +1,0 @@
-PyQt6>=6.6
-cryptography>=42.0
-zxcvbn>=4.4.28
