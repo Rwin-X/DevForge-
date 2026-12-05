@@ -1,0 +1,3 @@
+PyQt6>=6.6
+pytest
+pytest-qt
