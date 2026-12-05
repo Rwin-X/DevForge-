@@ -1,0 +1,19 @@
+[project]
+name = "matrixlab"
+version = "1.0.0"
+description = "Minimal desktop workbench for matrices and linear algebra"
+requires-python = ">=3.10"
+dependencies = ["PyQt6>=6.6", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-qt"]
+
+[project.scripts]
+matrixlab = "matrixlab.app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["matrixlab*"]
