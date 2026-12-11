@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sysinfo-tool"
+version = "1.0.0"
+description = "Detailed system, hardware and battery information in a desktop GUI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+dependencies = ["PyQt6>=6.5", "psutil>=5.9"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-qt"]
+
+[project.scripts]
+sysinfo-cli = "sysinfo_tool.cli:main"
+
+[project.gui-scripts]
+sysinfo-tool = "sysinfo_tool.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
