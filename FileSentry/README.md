@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36264330/README.md)# FileSentry
+# FileSentry
 
 A small file integrity monitor: SHA-256 baseline, live watching plus periodic full rescans, alerts.
 
