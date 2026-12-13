@@ -1,0 +1,4 @@
+PyQt6>=6.6
+# development only
+pytest
+pytest-qt
