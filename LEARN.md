@@ -103,6 +103,9 @@ what i learn :
                                         |
                                         |
                                         |
-                                        |------ > the new PATH(ways)
+                                         ------ > the new PATH(ways)
+                                        |
+                                        |
+                                         -------> new rwin.sh
                                         
                                             
