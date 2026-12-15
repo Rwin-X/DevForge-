@@ -99,5 +99,10 @@ what i learn :
                                         -------> without anybody idenity and something more                                          
 
                                         try to get back in system fast as i canS
+                        after glory days (discipline and phsycopathy):
+                                        |
+                                        |
+                                        |
+                                        |------ > the new PATH(ways)
                                         
                                             
