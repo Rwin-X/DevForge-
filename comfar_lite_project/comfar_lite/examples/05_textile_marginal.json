@@ -1,0 +1,197 @@
+{
+  "format": 2,
+  "project": {
+    "name": "Small textile mill (marginal case) | کارخانه کوچک نساجی (حالت مرزی)",
+    "description": "Weak margins and high borrowing cost: an example of a project that is not viable as specified. | حاشیه سود کم و هزینه وام بالا؛ نمونه‌ای از پروژه‌ای که با این فرضیات توجیه‌پذیر نیست.",
+    "base_year": 2027,
+    "construction_years": 2,
+    "operation_years": 10,
+    "phasing": [
+      50.0,
+      50.0
+    ],
+    "domestic_currency": "LCU",
+    "foreign_currency": "USD",
+    "exchange_rate": 10.0,
+    "fx_parity": true,
+    "fx_growth": 0.0,
+    "current_prices": true,
+    "inflation_domestic": 0.12,
+    "inflation_foreign": 0.02,
+    "equity_domestic_pct": 1.0,
+    "discount_rate": 0.18,
+    "equity_discount_rate": 0.22,
+    "contingency": 0.05,
+    "util_first": 0.5,
+    "ramp_years": 2,
+    "util_max": 0.75,
+    "rm_days": 45,
+    "fg_days": 30,
+    "rec_days": 75,
+    "cash_days": 15,
+    "pay_days": 20,
+    "recover_nwc": true,
+    "subsidy_pct": 0.0,
+    "lt_loan_pct": 0.6,
+    "lt_rate": 0.15,
+    "lt_grace": 1,
+    "lt_repay": 6,
+    "st_loan_pct": 0.7,
+    "st_rate": 0.18,
+    "tax_rate": 0.25,
+    "tax_holiday": 0,
+    "op_subsidy": 0.0,
+    "salvage_pct": 0.0,
+    "products": [
+      {
+        "name": "Woven fabric",
+        "unit": "m",
+        "capacity": 2000000,
+        "price_dom": 5.5,
+        "price_exp": 0,
+        "export_share": 0
+      }
+    ],
+    "capex": [
+      {
+        "name": "Land",
+        "category": "land",
+        "amount": 300000,
+        "foreign_pct": 0,
+        "life": 0
+      },
+      {
+        "name": "Mill building",
+        "category": "civil",
+        "amount": 1500000,
+        "foreign_pct": 0,
+        "life": 25
+      },
+      {
+        "name": "Looms and preparation machines",
+        "category": "machinery",
+        "amount": 4000000,
+        "foreign_pct": 0.8,
+        "life": 12
+      },
+      {
+        "name": "Boiler, compressors, power",
+        "category": "auxiliary",
+        "amount": 600000,
+        "foreign_pct": 0.4,
+        "life": 12
+      },
+      {
+        "name": "Effluent treatment",
+        "category": "environment",
+        "amount": 250000,
+        "foreign_pct": 0.2,
+        "life": 10
+      },
+      {
+        "name": "Engineering",
+        "category": "overheads",
+        "amount": 250000,
+        "foreign_pct": 0.2,
+        "life": 8
+      },
+      {
+        "name": "Start-up",
+        "category": "preproduction",
+        "amount": 250000,
+        "foreign_pct": 0,
+        "life": 5
+      }
+    ],
+    "costs": [
+      {
+        "name": "Yarn",
+        "category": "raw",
+        "amount": 5200000,
+        "foreign_pct": 0.3,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Sizing chemicals, packaging",
+        "category": "supplies",
+        "amount": 400000,
+        "foreign_pct": 0.2,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Water",
+        "category": "utilities",
+        "amount": 120000,
+        "foreign_pct": 0,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Electricity",
+        "category": "energy",
+        "amount": 650000,
+        "foreign_pct": 0,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Spare parts",
+        "category": "spares",
+        "amount": 200000,
+        "foreign_pct": 0.6,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Repairs and maintenance",
+        "category": "maintenance",
+        "amount": 300000,
+        "foreign_pct": 0.2,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Wages and benefits",
+        "category": "labor",
+        "amount": 1100000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Local taxes",
+        "category": "taxes",
+        "amount": 60000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Factory overhead",
+        "category": "overhead",
+        "amount": 250000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Administration",
+        "category": "admin",
+        "amount": 350000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Marketing",
+        "category": "marketing",
+        "amount": 450000,
+        "foreign_pct": 0,
+        "behavior": "var",
+        "product": 0
+      }
+    ]
+  }
+}

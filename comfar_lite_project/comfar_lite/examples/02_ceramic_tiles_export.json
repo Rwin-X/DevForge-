@@ -1,0 +1,220 @@
+{
+  "format": 2,
+  "project": {
+    "name": "Ceramic tile factory (export) | کارخانه کاشی و سرامیک (صادراتی)",
+    "description": "Floor tiles, 40% exported, in an industrial zone with tax holiday and investment subsidy. | کاشی کف، ۴۰٪ صادراتی، در شهرک صنعتی با معافیت مالیاتی و یارانه سرمایه‌گذاری.",
+    "base_year": 2027,
+    "construction_years": 2,
+    "operation_years": 14,
+    "phasing": [
+      45.0,
+      55.0
+    ],
+    "domestic_currency": "LCU",
+    "foreign_currency": "USD",
+    "exchange_rate": 10.0,
+    "fx_parity": false,
+    "fx_growth": 0.05,
+    "current_prices": true,
+    "inflation_domestic": 0.08,
+    "inflation_foreign": 0.02,
+    "equity_domestic_pct": 0.6,
+    "discount_rate": 0.15,
+    "equity_discount_rate": 0.2,
+    "contingency": 0.07,
+    "util_first": 0.55,
+    "ramp_years": 3,
+    "util_max": 0.9,
+    "rm_days": 30,
+    "fg_days": 30,
+    "rec_days": 60,
+    "cash_days": 15,
+    "pay_days": 30,
+    "recover_nwc": true,
+    "subsidy_pct": 0.1,
+    "lt_loan_pct": 0.5,
+    "lt_rate": 0.09,
+    "lt_grace": 2,
+    "lt_repay": 7,
+    "st_loan_pct": 0.5,
+    "st_rate": 0.12,
+    "tax_rate": 0.25,
+    "tax_holiday": 5,
+    "op_subsidy": 0.0,
+    "salvage_pct": 0.0,
+    "products": [
+      {
+        "name": "Floor tiles 60x60",
+        "unit": "m2",
+        "capacity": 3000000,
+        "price_dom": 8.5,
+        "price_exp": 1.1,
+        "export_share": 0.4
+      }
+    ],
+    "capex": [
+      {
+        "name": "Land in industrial zone",
+        "category": "land",
+        "amount": 800000,
+        "foreign_pct": 0,
+        "life": 0
+      },
+      {
+        "name": "Site preparation",
+        "category": "site",
+        "amount": 500000,
+        "foreign_pct": 0,
+        "life": 20
+      },
+      {
+        "name": "Factory buildings and warehouses",
+        "category": "civil",
+        "amount": 4000000,
+        "foreign_pct": 0,
+        "life": 25
+      },
+      {
+        "name": "Press, kilns, glazing and sorting lines",
+        "category": "machinery",
+        "amount": 10000000,
+        "foreign_pct": 0.8,
+        "life": 12
+      },
+      {
+        "name": "Power, gas and water systems",
+        "category": "auxiliary",
+        "amount": 1800000,
+        "foreign_pct": 0.5,
+        "life": 12
+      },
+      {
+        "name": "Dust and exhaust treatment",
+        "category": "environment",
+        "amount": 700000,
+        "foreign_pct": 0.5,
+        "life": 10
+      },
+      {
+        "name": "Engineering and supervision",
+        "category": "overheads",
+        "amount": 900000,
+        "foreign_pct": 0.4,
+        "life": 10
+      },
+      {
+        "name": "Start-up, trials and training",
+        "category": "preproduction",
+        "amount": 800000,
+        "foreign_pct": 0.3,
+        "life": 5
+      }
+    ],
+    "costs": [
+      {
+        "name": "Clay, feldspar, frits",
+        "category": "raw",
+        "amount": 5000000,
+        "foreign_pct": 0.2,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Glazes, packaging, pallets",
+        "category": "supplies",
+        "amount": 1800000,
+        "foreign_pct": 0.3,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Water",
+        "category": "utilities",
+        "amount": 300000,
+        "foreign_pct": 0,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Natural gas and electricity",
+        "category": "energy",
+        "amount": 3500000,
+        "foreign_pct": 0,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Spare parts and moulds",
+        "category": "spares",
+        "amount": 500000,
+        "foreign_pct": 0.7,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Repairs and maintenance",
+        "category": "maintenance",
+        "amount": 900000,
+        "foreign_pct": 0.3,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Brand license",
+        "category": "royalties",
+        "amount": 400000,
+        "foreign_pct": 1.0,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Wages and benefits",
+        "category": "labor",
+        "amount": 2800000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Property taxes and fees",
+        "category": "taxes",
+        "amount": 200000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Factory overhead",
+        "category": "overhead",
+        "amount": 800000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Administration",
+        "category": "admin",
+        "amount": 900000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Showroom lease",
+        "category": "rent",
+        "amount": 300000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Marketing and export freight",
+        "category": "marketing",
+        "amount": 1500000,
+        "foreign_pct": 0.3,
+        "behavior": "var",
+        "product": 0
+      }
+    ]
+  }
+}

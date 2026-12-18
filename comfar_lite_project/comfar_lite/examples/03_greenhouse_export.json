@@ -1,0 +1,212 @@
+{
+  "format": 2,
+  "project": {
+    "name": "Export greenhouse farm | گلخانه تولید محصولات صادراتی",
+    "description": "Tomatoes and cucumbers, 60% exported; labor-intensive with short construction. | گوجه‌فرنگی و خیار، ۶۰٪ صادراتی؛ نیروی کار زیاد و ساخت کوتاه.",
+    "base_year": 2027,
+    "construction_years": 1,
+    "operation_years": 12,
+    "phasing": [
+      100.0
+    ],
+    "domestic_currency": "LCU",
+    "foreign_currency": "USD",
+    "exchange_rate": 10.0,
+    "fx_parity": true,
+    "fx_growth": 0.0,
+    "current_prices": true,
+    "inflation_domestic": 0.07,
+    "inflation_foreign": 0.02,
+    "equity_domestic_pct": 0.85,
+    "discount_rate": 0.14,
+    "equity_discount_rate": 0.18,
+    "contingency": 0.1,
+    "util_first": 0.6,
+    "ramp_years": 2,
+    "util_max": 0.9,
+    "rm_days": 15,
+    "fg_days": 3,
+    "rec_days": 30,
+    "cash_days": 15,
+    "pay_days": 30,
+    "recover_nwc": true,
+    "subsidy_pct": 0.15,
+    "lt_loan_pct": 0.4,
+    "lt_rate": 0.1,
+    "lt_grace": 1,
+    "lt_repay": 7,
+    "st_loan_pct": 0.6,
+    "st_rate": 0.12,
+    "tax_rate": 0.2,
+    "tax_holiday": 3,
+    "op_subsidy": 0.0,
+    "salvage_pct": 0.0,
+    "products": [
+      {
+        "name": "Tomatoes",
+        "unit": "t",
+        "capacity": 3000,
+        "price_dom": 800,
+        "price_exp": 120,
+        "export_share": 0.6
+      },
+      {
+        "name": "Cucumbers",
+        "unit": "t",
+        "capacity": 2000,
+        "price_dom": 650,
+        "price_exp": 100,
+        "export_share": 0.6
+      }
+    ],
+    "capex": [
+      {
+        "name": "Leased-land improvement",
+        "category": "site",
+        "amount": 250000,
+        "foreign_pct": 0,
+        "life": 15
+      },
+      {
+        "name": "Greenhouse structures and cladding",
+        "category": "civil",
+        "amount": 1800000,
+        "foreign_pct": 0.4,
+        "life": 15
+      },
+      {
+        "name": "Climate control, irrigation, fertigation",
+        "category": "machinery",
+        "amount": 1500000,
+        "foreign_pct": 0.7,
+        "life": 10
+      },
+      {
+        "name": "Packing house and cold store",
+        "category": "auxiliary",
+        "amount": 600000,
+        "foreign_pct": 0.3,
+        "life": 12
+      },
+      {
+        "name": "Water recycling",
+        "category": "environment",
+        "amount": 200000,
+        "foreign_pct": 0.2,
+        "life": 10
+      },
+      {
+        "name": "Design and supervision",
+        "category": "overheads",
+        "amount": 250000,
+        "foreign_pct": 0.3,
+        "life": 8
+      },
+      {
+        "name": "Planting and first-crop preparation",
+        "category": "preproduction",
+        "amount": 250000,
+        "foreign_pct": 0,
+        "life": 3
+      }
+    ],
+    "costs": [
+      {
+        "name": "Seeds, seedlings, substrate",
+        "category": "raw",
+        "amount": 300000,
+        "foreign_pct": 0.5,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Fertilizer, pesticides, packaging",
+        "category": "supplies",
+        "amount": 450000,
+        "foreign_pct": 0.2,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Water",
+        "category": "utilities",
+        "amount": 100000,
+        "foreign_pct": 0,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Heating and electricity",
+        "category": "energy",
+        "amount": 500000,
+        "foreign_pct": 0,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Spare parts",
+        "category": "spares",
+        "amount": 80000,
+        "foreign_pct": 0.4,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Repairs and maintenance",
+        "category": "maintenance",
+        "amount": 180000,
+        "foreign_pct": 0.2,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Farm labor",
+        "category": "labor",
+        "amount": 700000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Local fees",
+        "category": "taxes",
+        "amount": 40000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Farm overhead",
+        "category": "overhead",
+        "amount": 150000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Administration",
+        "category": "admin",
+        "amount": 200000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Land lease",
+        "category": "rent",
+        "amount": 180000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Marketing and export logistics",
+        "category": "marketing",
+        "amount": 350000,
+        "foreign_pct": 0.4,
+        "behavior": "var",
+        "product": 0
+      }
+    ]
+  }
+}

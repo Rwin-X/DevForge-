@@ -1,0 +1,171 @@
+{
+  "format": 2,
+  "project": {
+    "name": "5 MW solar power plant | نیروگاه خورشیدی ۵ مگاواتی",
+    "description": "Grid-connected PV plant selling under a long-term tariff; mostly fixed costs, no degradation modelled. | نیروگاه فتوولتائیک متصل به شبکه با تعرفه بلندمدت؛ هزینه‌ها عمدتاً ثابت و افت راندمان مدل نشده است.",
+    "base_year": 2027,
+    "construction_years": 1,
+    "operation_years": 25,
+    "phasing": [
+      100.0
+    ],
+    "domestic_currency": "LCU",
+    "foreign_currency": "USD",
+    "exchange_rate": 10.0,
+    "fx_parity": true,
+    "fx_growth": 0.0,
+    "current_prices": true,
+    "inflation_domestic": 0.05,
+    "inflation_foreign": 0.02,
+    "equity_domestic_pct": 0.5,
+    "discount_rate": 0.1,
+    "equity_discount_rate": 0.13,
+    "contingency": 0.05,
+    "util_first": 1.0,
+    "ramp_years": 0,
+    "util_max": 1.0,
+    "rm_days": 0,
+    "fg_days": 0,
+    "rec_days": 45,
+    "cash_days": 10,
+    "pay_days": 30,
+    "recover_nwc": true,
+    "subsidy_pct": 0.0,
+    "lt_loan_pct": 0.7,
+    "lt_rate": 0.07,
+    "lt_grace": 1,
+    "lt_repay": 14,
+    "st_loan_pct": 0.0,
+    "st_rate": 0.09,
+    "tax_rate": 0.2,
+    "tax_holiday": 0,
+    "op_subsidy": 0.0,
+    "salvage_pct": 0.0,
+    "products": [
+      {
+        "name": "Electricity sold",
+        "unit": "MWh",
+        "capacity": 8000,
+        "price_dom": 112,
+        "price_exp": 0,
+        "export_share": 0
+      }
+    ],
+    "capex": [
+      {
+        "name": "Site lease preparation",
+        "category": "site",
+        "amount": 250000,
+        "foreign_pct": 0,
+        "life": 25
+      },
+      {
+        "name": "Land and grid easements",
+        "category": "land",
+        "amount": 200000,
+        "foreign_pct": 0,
+        "life": 0
+      },
+      {
+        "name": "Substation, fences, roads, foundations",
+        "category": "civil",
+        "amount": 500000,
+        "foreign_pct": 0.1,
+        "life": 25
+      },
+      {
+        "name": "PV modules and mounting",
+        "category": "machinery",
+        "amount": 3000000,
+        "foreign_pct": 0.9,
+        "life": 25
+      },
+      {
+        "name": "Inverters, transformers, cabling",
+        "category": "auxiliary",
+        "amount": 800000,
+        "foreign_pct": 0.8,
+        "life": 15
+      },
+      {
+        "name": "Environmental studies and works",
+        "category": "environment",
+        "amount": 50000,
+        "foreign_pct": 0,
+        "life": 10
+      },
+      {
+        "name": "Engineering and project management",
+        "category": "overheads",
+        "amount": 300000,
+        "foreign_pct": 0.3,
+        "life": 10
+      },
+      {
+        "name": "Permits and grid connection",
+        "category": "preproduction",
+        "amount": 200000,
+        "foreign_pct": 0,
+        "life": 5
+      }
+    ],
+    "costs": [
+      {
+        "name": "Operation and maintenance contract",
+        "category": "maintenance",
+        "amount": 70000,
+        "foreign_pct": 0.2,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Module cleaning, inverter spares",
+        "category": "spares",
+        "amount": 20000,
+        "foreign_pct": 0.5,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Staff and security",
+        "category": "labor",
+        "amount": 60000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Insurance and fees",
+        "category": "taxes",
+        "amount": 45000,
+        "foreign_pct": 0.2,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Plant overhead",
+        "category": "overhead",
+        "amount": 20000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Administration",
+        "category": "admin",
+        "amount": 40000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Land lease",
+        "category": "rent",
+        "amount": 30000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      }
+    ]
+  }
+}

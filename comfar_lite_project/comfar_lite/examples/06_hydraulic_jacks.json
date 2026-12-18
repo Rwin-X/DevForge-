@@ -1,0 +1,271 @@
+{
+  "format": 2,
+  "project": {
+    "name": "Industrial hydraulic jack factory | کارخانه تولید جک هیدرولیک صنعتی",
+    "description": "Bottle jacks, heavy-duty jacks and hydraulic cylinders: CNC machining, honing, hard-chrome plating, assembly and pressure testing. Illustrative figures, replace with your own quotes. | جک بطری‌ای، جک سنگین و سیلندر هیدرولیک: ماشین‌کاری CNC، هونینگ، آبکاری کروم سخت، مونتاژ و تست فشار. اعداد نمونه‌اند؛ با قیمت‌های واقعی خودتان جایگزین کنید.",
+    "base_year": 2027,
+    "construction_years": 2,
+    "operation_years": 15,
+    "phasing": [
+      40.0,
+      60.0
+    ],
+    "domestic_currency": "LCU",
+    "foreign_currency": "USD",
+    "exchange_rate": 10.0,
+    "fx_parity": true,
+    "fx_growth": 0.0,
+    "current_prices": true,
+    "inflation_domestic": 0.08,
+    "inflation_foreign": 0.02,
+    "equity_domestic_pct": 1.0,
+    "discount_rate": 0.15,
+    "equity_discount_rate": 0.2,
+    "contingency": 0.08,
+    "util_first": 0.5,
+    "ramp_years": 3,
+    "util_max": 0.85,
+    "rm_days": 60,
+    "fg_days": 45,
+    "rec_days": 75,
+    "cash_days": 15,
+    "pay_days": 30,
+    "recover_nwc": true,
+    "subsidy_pct": 0.0,
+    "lt_loan_pct": 0.5,
+    "lt_rate": 0.1,
+    "lt_grace": 2,
+    "lt_repay": 7,
+    "st_loan_pct": 0.5,
+    "st_rate": 0.12,
+    "tax_rate": 0.25,
+    "tax_holiday": 0,
+    "op_subsidy": 0.0,
+    "salvage_pct": 0.0,
+    "products": [
+      {
+        "name": "Bottle jack 5-20 t",
+        "unit": "unit",
+        "capacity": 25000,
+        "price_dom": 700,
+        "price_exp": 80,
+        "export_share": 0.2
+      },
+      {
+        "name": "Heavy-duty jack 30-100 t",
+        "unit": "unit",
+        "capacity": 5000,
+        "price_dom": 3200,
+        "price_exp": 340,
+        "export_share": 0.25
+      },
+      {
+        "name": "Hydraulic cylinder (industrial)",
+        "unit": "unit",
+        "capacity": 3000,
+        "price_dom": 4500,
+        "price_exp": 480,
+        "export_share": 0.1
+      }
+    ],
+    "capex": [
+      {
+        "name": "Land in industrial zone",
+        "category": "land",
+        "amount": 2000000,
+        "foreign_pct": 0,
+        "life": 0
+      },
+      {
+        "name": "Site preparation and roads",
+        "category": "site",
+        "amount": 800000,
+        "foreign_pct": 0,
+        "life": 20
+      },
+      {
+        "name": "Factory hall, warehouse and offices",
+        "category": "civil",
+        "amount": 6000000,
+        "foreign_pct": 0,
+        "life": 25
+      },
+      {
+        "name": "CNC turning and machining centers",
+        "category": "machinery",
+        "amount": 5500000,
+        "foreign_pct": 0.7,
+        "life": 12
+      },
+      {
+        "name": "Honing, boring and grinding machines",
+        "category": "machinery",
+        "amount": 2500000,
+        "foreign_pct": 0.7,
+        "life": 12
+      },
+      {
+        "name": "Welding and fabrication line",
+        "category": "machinery",
+        "amount": 1600000,
+        "foreign_pct": 0.4,
+        "life": 12
+      },
+      {
+        "name": "Heat treatment and hard-chrome plating line",
+        "category": "machinery",
+        "amount": 3000000,
+        "foreign_pct": 0.5,
+        "life": 12
+      },
+      {
+        "name": "Assembly line and hydraulic test benches",
+        "category": "machinery",
+        "amount": 1800000,
+        "foreign_pct": 0.5,
+        "life": 12
+      },
+      {
+        "name": "Painting and drying line",
+        "category": "machinery",
+        "amount": 1400000,
+        "foreign_pct": 0.4,
+        "life": 12
+      },
+      {
+        "name": "Cranes, compressors and substation",
+        "category": "auxiliary",
+        "amount": 2200000,
+        "foreign_pct": 0.4,
+        "life": 12
+      },
+      {
+        "name": "Plating wastewater treatment and fume scrubbers",
+        "category": "environment",
+        "amount": 1200000,
+        "foreign_pct": 0.4,
+        "life": 12
+      },
+      {
+        "name": "Engineering and installation supervision",
+        "category": "overheads",
+        "amount": 1200000,
+        "foreign_pct": 0.2,
+        "life": 10
+      },
+      {
+        "name": "Trial production, training and certification",
+        "category": "preproduction",
+        "amount": 1000000,
+        "foreign_pct": 0.1,
+        "life": 5
+      }
+    ],
+    "costs": [
+      {
+        "name": "Steel tube, bar, forgings and castings",
+        "category": "raw",
+        "amount": 17000000,
+        "foreign_pct": 0.2,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Seals, hydraulic oil, paint, fasteners, packaging",
+        "category": "supplies",
+        "amount": 3200000,
+        "foreign_pct": 0.35,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Water and compressed air",
+        "category": "utilities",
+        "amount": 400000,
+        "foreign_pct": 0,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Electricity and gas (heat treatment)",
+        "category": "energy",
+        "amount": 1600000,
+        "foreign_pct": 0,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Tooling, inserts and grinding wheels",
+        "category": "spares",
+        "amount": 700000,
+        "foreign_pct": 0.5,
+        "behavior": "var",
+        "product": 0
+      },
+      {
+        "name": "Repairs and maintenance",
+        "category": "maintenance",
+        "amount": 900000,
+        "foreign_pct": 0.3,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Cylinder design license",
+        "category": "royalties",
+        "amount": 700000,
+        "foreign_pct": 1.0,
+        "behavior": "var",
+        "product": 3
+      },
+      {
+        "name": "Wages: machinists, welders, assemblers",
+        "category": "labor",
+        "amount": 4500000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Property taxes and fees",
+        "category": "taxes",
+        "amount": 250000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Factory overhead",
+        "category": "overhead",
+        "amount": 1200000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Administration",
+        "category": "admin",
+        "amount": 1600000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Warehouse lease",
+        "category": "rent",
+        "amount": 500000,
+        "foreign_pct": 0,
+        "behavior": "fix",
+        "product": 0
+      },
+      {
+        "name": "Marketing, certification and export freight",
+        "category": "marketing",
+        "amount": 1800000,
+        "foreign_pct": 0.2,
+        "behavior": "var",
+        "product": 0
+      }
+    ]
+  }
+}
