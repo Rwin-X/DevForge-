@@ -1,0 +1,11 @@
+# Runtime dependencies. Lower bounds follow the APIs used; the exact versions exercised by the
+# test suite are listed in README.md under "Tested with".
+PyQt6>=6.6
+SQLAlchemy>=2.0
+alembic>=1.13
+pydantic>=2.5
+httpx>=0.25
+keyring>=24.0
+pyqtgraph>=0.13
+numpy>=1.26          # required by pyqtgraph
+python-dotenv>=1.0   # optional: loads PROMPTLAB_* variables from a .env file
