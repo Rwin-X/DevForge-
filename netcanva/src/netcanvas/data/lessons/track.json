@@ -1,0 +1,1051 @@
+[
+ {
+  "id": "l00",
+  "level": 0,
+  "title": "Basics and media",
+  "kind": "lesson",
+  "text": "A network needs end devices and a medium between them. Copper uses two pinouts. Devices of different classes (PC to switch) need a straight-through cable; devices of the same class (PC to PC) need a crossover cable. Real modern ports often fix this automatically (auto-MDIX); this simulator does not, so you learn the rule.",
+  "task": "Cable PC1 to PC2 so that the ping succeeds.",
+  "hints": [
+   "Both devices are PCs: they are the same class.",
+   "Choose the Cable tool and the crossover cable.",
+   "Connect PC1 Eth0 to PC2 Eth0 with a crossover cable."
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -144,
+     0
+    ],
+    [
+     "PC2",
+     "pc",
+     144,
+     0
+    ]
+   ],
+   "links": [],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.1/24"
+      }
+     }
+    },
+    "PC2": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.2/24"
+      }
+     }
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "link",
+    "a": "PC1",
+    "b": "PC2"
+   },
+   {
+    "type": "ping",
+    "from": "PC1",
+    "to": "PC2"
+   }
+  ],
+  "solution": {
+   "links": [
+    [
+     "PC1:Eth0",
+     "PC2:Eth0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "l01",
+  "level": 1,
+  "title": "OSI and TCP/IP models",
+  "kind": "lesson",
+  "text": "Communication is built in layers. Ethernet (OSI layer 2) carries frames on one segment, IP (layer 3) carries packets between networks, TCP and UDP (layer 4) connect applications, and protocols such as HTTP (layer 7) carry meaning. The TCP/IP model groups these as Link, Internet, Transport and Application.",
+  "task": "Give PC2 the address 192.168.1.20/24, ping it from PC1, then open Simulate and inspect the layers of each packet.",
+  "hints": [
+   "Select PC2 and look at the inspector.",
+   "Set the Eth0 IPv4 address including /24."
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -144,
+     0
+    ],
+    [
+     "PC2",
+     "pc",
+     144,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "PC2:Eth0"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.10/24"
+      }
+     }
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "ping",
+    "from": "PC1",
+    "to": "192.168.1.20"
+   }
+  ],
+  "solution": {
+   "config": {
+    "PC2": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.20/24"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "l02",
+  "level": 2,
+  "title": "Ethernet and switching",
+  "kind": "lesson",
+  "text": "A switch learns which MAC address lives behind each port from the source address of incoming frames. Unknown and broadcast destinations are flooded; known ones go out one port only. A hub has no memory and repeats everything. ARP finds the MAC address that belongs to an IP address.",
+  "task": "Connect PC3 to the switch and reach it from PC1. Then check the switch MAC table.",
+  "hints": [
+   "Use a straight-through cable.",
+   "Any free Fa0 port works. Run 'show mac address-table' on SW1 after a ping."
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -192,
+     -96
+    ],
+    [
+     "PC2",
+     "pc",
+     -192,
+     96
+    ],
+    [
+     "SW1",
+     "l2switch",
+     0,
+     0
+    ],
+    [
+     "PC3",
+     "pc",
+     192,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "SW1:Fa0/1"
+    ],
+    [
+     "PC2:Eth0",
+     "SW1:Fa0/2"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.1/24"
+      }
+     }
+    },
+    "PC2": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.2/24"
+      }
+     }
+    },
+    "PC3": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.3/24"
+      }
+     }
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "link",
+    "a": "PC3",
+    "b": "SW1"
+   },
+   {
+    "type": "ping",
+    "from": "PC1",
+    "to": "PC3"
+   }
+  ],
+  "solution": {
+   "links": [
+    [
+     "PC3:Eth0",
+     "SW1:Fa0/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "l03",
+  "level": 3,
+  "title": "IPv4 and subnetting",
+  "kind": "lesson",
+  "text": "The prefix length splits an address into network and host parts. A /26 has 64 addresses, so 192.168.1.0/26 covers .0 to .63 and the next subnet starts at .64. The first address names the network and the last is the broadcast; neither can be given to a host.",
+  "task": "PC1 and PC2 share a switch but cannot talk. Move PC2 into the subnet of PC1.",
+  "hints": [
+   "Which /26 block does 192.168.1.10 belong to?",
+   "PC2 needs an address from .1 to .62.",
+   "Set PC2 to 192.168.1.20/26."
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -192,
+     -96
+    ],
+    [
+     "PC2",
+     "pc",
+     -192,
+     96
+    ],
+    [
+     "SW1",
+     "l2switch",
+     0,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "SW1:Fa0/1"
+    ],
+    [
+     "PC2:Eth0",
+     "SW1:Fa0/2"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.10/26"
+      }
+     }
+    },
+    "PC2": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.70/26"
+      }
+     }
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "ping",
+    "from": "PC1",
+    "to": "PC2"
+   },
+   {
+    "type": "no_finding",
+    "code": "mask",
+    "label": "One subnet on the segment"
+   }
+  ],
+  "solution": {
+   "config": {
+    "PC2": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.20/26"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "l04",
+  "level": 4,
+  "title": "Routing",
+  "kind": "lesson",
+  "text": "A router forwards packets between subnets. It knows directly connected networks; others need a static route or a routing protocol. The most specific (longest) matching prefix wins. A ping needs a path there and a path back.",
+  "task": "Make PC1 and PC2 reach each other across two routers.",
+  "hints": [
+   "R1 does not know 10.2.0.0/24.",
+   "Each router needs a route to the far LAN.",
+   "R1: 10.2.0.0/24 via 10.0.0.2. R2: 10.1.0.0/24 via 10.0.0.1."
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -336,
+     0
+    ],
+    [
+     "R1",
+     "router",
+     -120,
+     0
+    ],
+    [
+     "R2",
+     "router",
+     120,
+     0
+    ],
+    [
+     "PC2",
+     "pc",
+     336,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "R1:Gi0/0"
+    ],
+    [
+     "R1:Gi0/1",
+     "R2:Gi0/1"
+    ],
+    [
+     "R2:Gi0/0",
+     "PC2:Eth0"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip": "10.1.0.10/24"
+      }
+     },
+     "gateway": "10.1.0.1"
+    },
+    "PC2": {
+     "if": {
+      "Eth0": {
+       "ip": "10.2.0.10/24"
+      }
+     },
+     "gateway": "10.2.0.1"
+    },
+    "R1": {
+     "if": {
+      "Gi0/0": {
+       "ip": "10.1.0.1/24"
+      },
+      "Gi0/1": {
+       "ip": "10.0.0.1/30"
+      }
+     }
+    },
+    "R2": {
+     "if": {
+      "Gi0/0": {
+       "ip": "10.2.0.1/24"
+      },
+      "Gi0/1": {
+       "ip": "10.0.0.2/30"
+      }
+     }
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "ping",
+    "from": "PC1",
+    "to": "PC2"
+   },
+   {
+    "type": "ping",
+    "from": "PC2",
+    "to": "PC1"
+   }
+  ],
+  "solution": {
+   "config": {
+    "R1": {
+     "routes": "10.2.0.0/24 via 10.0.0.2"
+    },
+    "R2": {
+     "routes": "10.1.0.0/24 via 10.0.0.1"
+    }
+   }
+  }
+ },
+ {
+  "id": "l05",
+  "level": 5,
+  "title": "VLANs and trunking",
+  "kind": "lesson",
+  "text": "A VLAN is a separate broadcast domain inside a switch. An access port belongs to one VLAN. A trunk carries several VLANs and marks each frame with an 802.1Q tag; the native VLAN travels untagged.",
+  "task": "PC1 and PC3 are in VLAN 10 on different switches. Let them talk while PC2 (VLAN 20) stays isolated.",
+  "hints": [
+   "The link between the switches is an access port in VLAN 1.",
+   "Set Gi0/1 on both switches to trunk."
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -192,
+     -96
+    ],
+    [
+     "PC2",
+     "pc",
+     -192,
+     96
+    ],
+    [
+     "SW1",
+     "l2switch",
+     0,
+     0
+    ],
+    [
+     "SW2",
+     "l2switch",
+     240,
+     0
+    ],
+    [
+     "PC3",
+     "pc",
+     432,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "SW1:Fa0/1"
+    ],
+    [
+     "PC2:Eth0",
+     "SW1:Fa0/2"
+    ],
+    [
+     "SW1:Gi0/1",
+     "SW2:Gi0/1"
+    ],
+    [
+     "PC3:Eth0",
+     "SW2:Fa0/1"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.10.1/24"
+      }
+     }
+    },
+    "PC2": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.10.2/24"
+      }
+     }
+    },
+    "PC3": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.10.3/24"
+      }
+     }
+    },
+    "SW1": {
+     "if": {
+      "Fa0/1": {
+       "vlan": 10
+      },
+      "Fa0/2": {
+       "vlan": 20
+      }
+     }
+    },
+    "SW2": {
+     "if": {
+      "Fa0/1": {
+       "vlan": 10
+      }
+     }
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "ping",
+    "from": "PC1",
+    "to": "PC3"
+   },
+   {
+    "type": "ping",
+    "from": "PC2",
+    "to": "PC3",
+    "expect": false
+   }
+  ],
+  "solution": {
+   "config": {
+    "SW1": {
+     "if": {
+      "Gi0/1": {
+       "mode": "trunk"
+      }
+     }
+    },
+    "SW2": {
+     "if": {
+      "Gi0/1": {
+       "mode": "trunk"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "l06",
+  "level": 6,
+  "title": "DHCP and DNS",
+  "kind": "lesson",
+  "text": "DHCP gives a host its address, gateway and DNS server in four messages: Discover, Offer, Request, Ack. DNS turns names into addresses so people do not have to remember numbers.",
+  "task": "Add a DHCP pool and a DNS record on Server1 so PC1 gets an address and resolves web.lab.",
+  "hints": [
+   "PC1 is already set to use DHCP.",
+   "Pool line: lan 192.168.1.0/24 192.168.1.100 192.168.1.200 192.168.1.1 192.168.1.5",
+   "DNS record line: web.lab 192.168.1.5"
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -192,
+     0
+    ],
+    [
+     "SW1",
+     "l2switch",
+     0,
+     0
+    ],
+    [
+     "Server1",
+     "server",
+     192,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "SW1:Fa0/1"
+    ],
+    [
+     "Server1:Eth0",
+     "SW1:Fa0/2"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "dhcp": true
+      }
+     }
+    },
+    "Server1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.5/24"
+      }
+     }
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "dhcp",
+    "device": "PC1"
+   },
+   {
+    "type": "dns",
+    "from": "PC1",
+    "to": "web.lab"
+   }
+  ],
+  "solution": {
+   "config": {
+    "Server1": {
+     "pools": "lan 192.168.1.0/24 192.168.1.100 192.168.1.200 192.168.1.1 192.168.1.5",
+     "records": "web.lab 192.168.1.5"
+    }
+   }
+  }
+ },
+ {
+  "id": "l07",
+  "level": 7,
+  "title": "Network address translation",
+  "kind": "lesson",
+  "text": "Private addresses are not routed on the Internet. NAT replaces the private source address with a public one at the edge, and PAT lets many hosts share one public address by also changing the port number.",
+  "task": "Let PC1 open the web page on the outside server. The Internet has no route to 192.168.1.0/24.",
+  "hints": [
+   "Do not add a route on the cloud.",
+   "On R1 mark Gi0/0 as NAT inside and Gi0/1 as NAT outside."
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -336,
+     0
+    ],
+    [
+     "R1",
+     "router",
+     -96,
+     0
+    ],
+    [
+     "Internet1",
+     "cloud",
+     144,
+     0
+    ],
+    [
+     "Server1",
+     "server",
+     360,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "R1:Gi0/0"
+    ],
+    [
+     "R1:Gi0/1",
+     "Internet1:Eth0"
+    ],
+    [
+     "Internet1:Eth1",
+     "Server1:Eth0"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.10/24"
+      }
+     },
+     "gateway": "192.168.1.1"
+    },
+    "R1": {
+     "routes": "default via 198.51.100.2",
+     "if": {
+      "Gi0/0": {
+       "ip": "192.168.1.1/24"
+      },
+      "Gi0/1": {
+       "ip": "198.51.100.1/30"
+      }
+     }
+    },
+    "Internet1": {
+     "if": {
+      "Eth0": {
+       "ip": "198.51.100.2/30"
+      },
+      "Eth1": {
+       "ip": "203.0.113.1/24"
+      }
+     }
+    },
+    "Server1": {
+     "if": {
+      "Eth0": {
+       "ip": "203.0.113.10/24"
+      }
+     },
+     "http": true,
+     "gateway": "203.0.113.1"
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "http",
+    "from": "PC1",
+    "to": "203.0.113.10"
+   }
+  ],
+  "solution": {
+   "config": {
+    "R1": {
+     "if": {
+      "Gi0/0": {
+       "nat": "inside"
+      },
+      "Gi0/1": {
+       "nat": "outside"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "l08",
+  "level": 8,
+  "title": "Transport layer",
+  "kind": "lesson",
+  "text": "TCP sets up a connection with SYN, SYN ACK and ACK before data flows. Port numbers select the application: web servers listen on TCP 80. A host that answers ping but has no listening service resets the connection.",
+  "task": "PC1 can ping Server1 but cannot load its web page. Fix it and watch the handshake.",
+  "hints": [
+   "Layer 3 works, so look higher.",
+   "Which service should be listening on port 80?"
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -144,
+     0
+    ],
+    [
+     "Server1",
+     "server",
+     144,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "Server1:Eth0"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.10/24"
+      }
+     }
+    },
+    "Server1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.5/24"
+      }
+     }
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "http",
+    "from": "PC1",
+    "to": "Server1"
+   }
+  ],
+  "solution": {
+   "config": {
+    "Server1": {
+     "http": true
+    }
+   }
+  }
+ },
+ {
+  "id": "l09",
+  "level": 9,
+  "title": "Access lists and firewalls",
+  "kind": "lesson",
+  "text": "An access list is read from top to bottom and the first matching rule wins. Anything that matches no rule is denied. Put specific rules above general ones, and filter as close to the source as practical.",
+  "task": "Block PC2 from the web server while PC1 keeps access and PC2 can still ping it.",
+  "hints": [
+   "Filter on R1, inbound on Gi0/0.",
+   "Deny tcp from host 192.168.1.12 to port 80, then permit everything else.",
+   "[WEB]\ndeny tcp host 192.168.1.12 host 10.0.0.5 eq 80\npermit ip any any  -- then set Gi0/0 inbound ACL to WEB."
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -192,
+     -96
+    ],
+    [
+     "PC2",
+     "pc",
+     -192,
+     96
+    ],
+    [
+     "SW1",
+     "l2switch",
+     0,
+     0
+    ],
+    [
+     "R1",
+     "router",
+     192,
+     0
+    ],
+    [
+     "Server1",
+     "server",
+     384,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "SW1:Fa0/1"
+    ],
+    [
+     "PC2:Eth0",
+     "SW1:Fa0/2"
+    ],
+    [
+     "SW1:Gi0/1",
+     "R1:Gi0/0"
+    ],
+    [
+     "R1:Gi0/1",
+     "Server1:Eth0",
+     "crossover"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.11/24"
+      }
+     },
+     "gateway": "192.168.1.1"
+    },
+    "PC2": {
+     "if": {
+      "Eth0": {
+       "ip": "192.168.1.12/24"
+      }
+     },
+     "gateway": "192.168.1.1"
+    },
+    "R1": {
+     "if": {
+      "Gi0/0": {
+       "ip": "192.168.1.1/24"
+      },
+      "Gi0/1": {
+       "ip": "10.0.0.1/24"
+      }
+     }
+    },
+    "Server1": {
+     "if": {
+      "Eth0": {
+       "ip": "10.0.0.5/24"
+      }
+     },
+     "http": true,
+     "gateway": "10.0.0.1"
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "http",
+    "from": "PC1",
+    "to": "10.0.0.5"
+   },
+   {
+    "type": "http",
+    "from": "PC2",
+    "to": "10.0.0.5",
+    "expect": false
+   },
+   {
+    "type": "ping",
+    "from": "PC2",
+    "to": "10.0.0.5"
+   }
+  ],
+  "solution": {
+   "config": {
+    "R1": {
+     "acls": "[WEB]\ndeny tcp host 192.168.1.12 host 10.0.0.5 eq 80\npermit ip any any",
+     "if": {
+      "Gi0/0": {
+       "acl_in": "WEB"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "l10",
+  "level": 10,
+  "title": "Redundancy, IPv6 and design",
+  "kind": "lesson",
+  "text": "Two cables between switches remove a single point of failure but create a loop. Spanning tree blocks one path until it is needed. IPv6 uses 128-bit addresses written in hexadecimal and uses neighbor discovery instead of ARP.",
+  "task": "Make the redundant switches safe, then address PC2 as 2001:db8::20/64 and ping it over IPv6.",
+  "hints": [
+   "Spanning tree is off on both switches.",
+   "Enable STP on SW1 and SW2.",
+   "Set the IPv6 field on PC2."
+  ],
+  "network": {
+   "devices": [
+    [
+     "PC1",
+     "pc",
+     -288,
+     0
+    ],
+    [
+     "SW1",
+     "l2switch",
+     -96,
+     0
+    ],
+    [
+     "SW2",
+     "l2switch",
+     96,
+     0
+    ],
+    [
+     "PC2",
+     "pc",
+     288,
+     0
+    ]
+   ],
+   "links": [
+    [
+     "PC1:Eth0",
+     "SW1:Fa0/1"
+    ],
+    [
+     "SW1:Gi0/1",
+     "SW2:Gi0/1"
+    ],
+    [
+     "SW1:Gi0/2",
+     "SW2:Gi0/2"
+    ],
+    [
+     "SW2:Fa0/1",
+     "PC2:Eth0"
+    ]
+   ],
+   "config": {
+    "PC1": {
+     "if": {
+      "Eth0": {
+       "ip6": "2001:db8::10/64"
+      }
+     }
+    },
+    "SW1": {
+     "stp": false
+    },
+    "SW2": {
+     "stp": false
+    }
+   }
+  },
+  "checks": [
+   {
+    "type": "no_finding",
+    "code": "loop-l2",
+    "label": "No unprotected loop"
+   },
+   {
+    "type": "ping",
+    "from": "PC1",
+    "to": "2001:db8::20"
+   }
+  ],
+  "solution": {
+   "config": {
+    "SW1": {
+     "stp": true
+    },
+    "SW2": {
+     "stp": true
+    },
+    "PC2": {
+     "if": {
+      "Eth0": {
+       "ip6": "2001:db8::20/64"
+      }
+     }
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,137 @@
+{
+ "name": "Home LAN",
+ "network": {
+  "devices": [
+   [
+    "Internet1",
+    "cloud",
+    0,
+    -288
+   ],
+   [
+    "R1",
+    "router",
+    0,
+    -48
+   ],
+   [
+    "SW1",
+    "l2switch",
+    0,
+    96
+   ],
+   [
+    "AP1",
+    "ap",
+    -240,
+    96
+   ],
+   [
+    "PC1",
+    "pc",
+    -120,
+    240
+   ],
+   [
+    "Printer1",
+    "printer",
+    96,
+    240
+   ],
+   [
+    "Laptop1",
+    "laptop",
+    -336,
+    -24
+   ],
+   [
+    "Phone1",
+    "phone",
+    -336,
+    216
+   ]
+  ],
+  "links": [
+   [
+    "R1:Gi0/1",
+    "SW1:Gi0/1"
+   ],
+   [
+    "SW1:Fa0/1",
+    "PC1:Eth0"
+   ],
+   [
+    "SW1:Fa0/2",
+    "Printer1:Eth0"
+   ],
+   [
+    "SW1:Fa0/3",
+    "AP1:Eth0"
+   ],
+   [
+    "AP1:Radio1",
+    "Laptop1:Wlan0"
+   ],
+   [
+    "AP1:Radio2",
+    "Phone1:Wlan0"
+   ],
+   [
+    "Internet1:Eth0",
+    "R1:Gi0/0"
+   ]
+  ],
+  "config": {
+   "Internet1": {
+    "if": {
+     "Eth0": {
+      "ip": "203.0.113.1/30"
+     }
+    }
+   },
+   "R1": {
+    "pools": "home 192.168.1.0/24 192.168.1.100 192.168.1.200 192.168.1.1",
+    "if": {
+     "Gi0/1": {
+      "ip": "192.168.1.1/24",
+      "nat": "inside"
+     },
+     "Gi0/0": {
+      "ip": "203.0.113.2/30",
+      "nat": "outside"
+     }
+    },
+    "routes": "default via 203.0.113.1"
+   },
+   "PC1": {
+    "if": {
+     "Eth0": {
+      "dhcp": true
+     }
+    }
+   },
+   "Laptop1": {
+    "if": {
+     "Wlan0": {
+      "dhcp": true
+     }
+    }
+   },
+   "Phone1": {
+    "if": {
+     "Wlan0": {
+      "dhcp": true
+     }
+    }
+   },
+   "Printer1": {
+    "if": {
+     "Eth0": {
+      "ip": "192.168.1.20/24"
+     }
+    },
+    "gateway": "192.168.1.1"
+   }
+  }
+ }
+}

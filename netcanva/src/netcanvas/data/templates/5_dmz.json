@@ -1,0 +1,140 @@
+{
+ "name": "DMZ",
+ "network": {
+  "devices": [
+   [
+    "Internet1",
+    "cloud",
+    -360,
+    0
+   ],
+   [
+    "Outside",
+    "server",
+    -360,
+    192
+   ],
+   [
+    "FW1",
+    "firewall",
+    -96,
+    0
+   ],
+   [
+    "Web",
+    "server",
+    -96,
+    -216
+   ],
+   [
+    "SW1",
+    "l2switch",
+    168,
+    0
+   ],
+   [
+    "PC1",
+    "pc",
+    360,
+    -96
+   ],
+   [
+    "PC2",
+    "pc",
+    360,
+    96
+   ]
+  ],
+  "links": [
+   [
+    "Internet1:Eth1",
+    "Outside:Eth0"
+   ],
+   [
+    "Internet1:Eth0",
+    "FW1:Gi0/0"
+   ],
+   [
+    "FW1:Gi0/2",
+    "Web:Eth0"
+   ],
+   [
+    "FW1:Gi0/1",
+    "SW1:Gi0/1"
+   ],
+   [
+    "SW1:Fa0/1",
+    "PC1:Eth0"
+   ],
+   [
+    "SW1:Fa0/2",
+    "PC2:Eth0"
+   ]
+  ],
+  "config": {
+   "Internet1": {
+    "routes": "192.0.2.0/24 via 203.0.113.2",
+    "if": {
+     "Eth0": {
+      "ip": "203.0.113.1/30"
+     },
+     "Eth1": {
+      "ip": "198.51.100.1/24"
+     }
+    }
+   },
+   "Outside": {
+    "if": {
+     "Eth0": {
+      "ip": "198.51.100.10/24"
+     }
+    },
+    "gateway": "198.51.100.1"
+   },
+   "FW1": {
+    "routes": "default via 203.0.113.1",
+    "acls": "[FROM_INTERNET]\npermit tcp any host 192.0.2.10 eq 80\n[FROM_DMZ]\ndeny ip any 192.168.1.0/24\npermit ip any any",
+    "if": {
+     "Gi0/0": {
+      "ip": "203.0.113.2/30",
+      "nat": "outside",
+      "acl_in": "FROM_INTERNET"
+     },
+     "Gi0/1": {
+      "ip": "192.168.1.1/24",
+      "nat": "inside"
+     },
+     "Gi0/2": {
+      "ip": "192.0.2.1/24",
+      "acl_in": "FROM_DMZ"
+     }
+    }
+   },
+   "Web": {
+    "if": {
+     "Eth0": {
+      "ip": "192.0.2.10/24"
+     }
+    },
+    "http": true,
+    "gateway": "192.0.2.1"
+   },
+   "PC1": {
+    "if": {
+     "Eth0": {
+      "ip": "192.168.1.11/24"
+     }
+    },
+    "gateway": "192.168.1.1"
+   },
+   "PC2": {
+    "if": {
+     "Eth0": {
+      "ip": "192.168.1.12/24"
+     }
+    },
+    "gateway": "192.168.1.1"
+   }
+  }
+ }
+}
