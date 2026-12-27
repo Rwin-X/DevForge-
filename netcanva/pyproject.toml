@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netcanvas"
+version = "1.0.0"
+description = "Draw, simulate and analyze networks to learn networking (educational simulator)."
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+authors = [{ name = "Rwin (black8arch)" }]
+dependencies = ["PyQt6>=6.5"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-qt", "pytest-cov"]
+
+[project.gui-scripts]
+netcanvas = "netcanvas.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+netcanvas = ["data/*.json", "data/lessons/*.json", "data/templates/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
