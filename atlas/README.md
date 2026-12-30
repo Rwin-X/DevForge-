@@ -32,7 +32,3 @@ atlas
 pip install -e . pytest
 python -m pytest
 ```
-
-## License
-
-[GPL-3.0](LICENSE)
